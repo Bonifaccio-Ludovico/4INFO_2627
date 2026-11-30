@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Stefano gonella" />
+    <meta name="description" content="Tabella Studenti Colorata" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      table {
+        border-collapse: collapse;
+        margin-top: 15px;
+        margin-bottom: 15px;
+        width: 300px;
+      }
+      td, th {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+      }
+      .pari {
+        background-color: blue;
+        color: black;
+      }
+      .dispari {
+        background-color: red;
+        color: white;
+      }
+    </style>
+    <script>
+      function add_studente() {
+        const tbody = document.getElementById("corpo-tabella");
+        const cognome_str = document.getElementById("cognome").value;
+        const media_str = document.getElementById("media").value;
+        if (cognome_str.trim() === "") return;
+        const tr = document.createElement("tr");
+        const td_cognome = document.createElement("td");
+        td_cognome.innerText = cognome_str;
+        tr.append(td_cognome);
+        const td_media = document.createElement("td");
+        td_media.innerText = media_str;
+        tr.append(td_media);
+        tbody.append(tr);
+        document.getElementById("cognome").value = "";
+        document.getElementById("media").value = "";
+        console.log("Studente %s con media %s creato", cognome_str, media_str);
+      }
+      function colora_studenti() {
+        const righe = document.querySelectorAll("#corpo-tabella tr");
+        righe.forEach((riga, indice) => {
+          riga.classList.remove("pari", "dispari");
+          if (indice % 2 === 0) {
+            riga.classList.add("dispari");
+          } else {
+            riga.classList.add("pari");
+          }
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Inserisci gli studenti</h1>
+    <input id="cognome" type="text" placeholder="Cognome Studente"/>
+    <input id="media" type="number" step="0.1" placeholder="media"/>
+    <button onclick="add_studente()">Aggiungi uno studente</button>
+
+    <table id="tabella-studenti">
+      <thead>
+        <tr>
+          <th>Cognome</th>
+          <th>Media</th>
+        </tr>
+      </thead>
+      <tbody id="corpo-tabella">
+      </tbody>
+    </table>
+    
+    <button onclick="colora_studenti()">Colora Righe</button>
+  </body>
+</html>
